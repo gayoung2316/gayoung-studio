@@ -446,8 +446,9 @@
     let messages = [];
     let pollTimer = null;
 
+    const DEFAULT_FB_URL = 'https://gayoung-studio-8dd3a-default-rtdb.firebaseio.com';
     function getFbUrl() {
-      return (localStorage.getItem('gs_fb_url') || '').replace(/\/+$/, '');
+      return (localStorage.getItem('gs_fb_url') || DEFAULT_FB_URL).replace(/\/+$/, '');
     }
 
     function updateGuideText() {
