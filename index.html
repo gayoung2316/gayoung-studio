@@ -270,8 +270,8 @@
         <div>
           <div class="brand-sub">GAYOUNG STUDIO</div>
           <div class="brand-title">가영 스튜디오</div>
-          <div class="brand-desc">김가영 대리님의 1인 AI 오피스 · 가영(피클)·뮤즈·GPT·제미나이 협업 중</div>
-          <div class="status-badge"><span class="dot"></span> 근무 중 5명 · 김가영 대리 + AI 비서 4명</div>
+          <div class="brand-desc">가영님의 1인 AI 오피스 · 가영(피클)·뮤즈·GPT·제미나이 협업 중</div>
+          <div class="status-badge"><span class="dot"></span> 근무 중 5명 · 가영님 + AI 비서 4명</div>
         </div>
       </div>
       <div class="header-actions">
@@ -289,7 +289,7 @@
       <div class="stats-grid">
         <div class="stat-card"><div class="stat-num" id="statWorking">2/4</div><div class="stat-label">일하는 중</div></div>
         <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-label">오늘 맡긴 일</div></div>
-        <div class="stat-card"><div class="stat-num" id="statMine">0</div><div class="stat-label">대리님 메모</div></div>
+        <div class="stat-card"><div class="stat-num" id="statMine">0</div><div class="stat-label">가영님 메모</div></div>
         <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">전체 협업 로그</div></div>
       </div>
       <div class="agents-row">
@@ -356,7 +356,7 @@
           <div class="hash">#</div>
           <div>
             <div style="font-size:14.5px; font-weight:800;" id="chatRoomTitle">가영-스튜디오 · 전체 사내 채팅방</div>
-            <div style="font-size:11.5px; color:#6b7280;">AI 비서들과 김가영 대리님이 실시간으로 진행 상황을 공유하는 공간</div>
+            <div style="font-size:11.5px; color:#6b7280;">AI 비서들과 가영님이 실시간으로 진행 상황을 공유하는 공간</div>
           </div>
         </div>
         <button class="btn" style="padding:6px 10px; font-size:11.5px;" onclick="loadMessages()">🔄 새로고침</button>
@@ -366,7 +366,7 @@
 
       <div class="composer">
         <div class="sender-chips">
-          <button class="chip active" onclick="setSender('김가영 대리', this)">대표(나)</button>
+          <button class="chip active" onclick="setSender('가영님', this)">가영님(나)</button>
           <button class="chip" onclick="setSender('가영 (피클)', this)">피클</button>
           <button class="chip" onclick="setSender('뮤즈 (Muse)', this)">뮤즈</button>
           <button class="chip" onclick="setSender('GPT', this)">GPT</button>
@@ -442,7 +442,7 @@
     ];
 
     let currentTab = 'all';
-    let currentSender = '김가영 대리';
+    let currentSender = '가영님';
     let messages = [];
     let pollTimer = null;
 
@@ -514,7 +514,7 @@
     }
 
     function avatarInfo(sender) {
-      if (sender.includes('김가영') || sender.includes('대표')) return ['대', 'av-boss', true];
+      if (sender.includes('가영님') || sender.includes('김가영') || sender.includes('대표')) return ['나', 'av-boss', true];
       if (sender.includes('피클') || sender.includes('가영')) return ['가', 'av-pickle', false];
       if (sender.includes('뮤즈')) return ['M', 'av-muse', false];
       if (sender.includes('GPT')) return ['G', 'av-gpt', false];
@@ -526,7 +526,7 @@
       const filtered = currentTab === 'all' ? messages : messages.filter(m => m.dept === currentTab);
       document.getElementById('statTotal').textContent = messages.length;
       document.getElementById('statToday').textContent = messages.filter(m => !String(m.id).startsWith('seed-') || m.sender !== '뮤즈 (Muse)').length;
-      document.getElementById('statMine').textContent = messages.filter(m => m.sender.includes('김가영')).length;
+      document.getElementById('statMine').textContent = messages.filter(m => m.sender.includes('가영님') || m.sender.includes('김가영')).length;
 
       list.innerHTML = '';
       if (filtered.length === 0) {
